@@ -1,0 +1,12 @@
+langchain
+langchain-community
+langchain-openai
+langchain-huggingface
+langgraph
+chromadb
+faiss-cpu
+pydantic
+python-dotenv
+tiktoken
+rank_bm25
+sentence-transformers

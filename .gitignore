@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment (This is the big one!)
+venv/
+.venv/
+env/
+
+# Environment Variables (Keep your secrets safe!)
+.env
+
+# Vector Database (Local data, do not upload)
+chroma_db/
+
+# IDE settings
+.vscode/
+.idea/
+*.swp
