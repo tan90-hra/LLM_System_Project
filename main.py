@@ -76,12 +76,14 @@ def main():
             final_state = app.invoke({"input": user_input})
             
             print("\n=== Final Result ===")
-            if "past_steps" in final_state:
-                for step, result in final_state["past_steps"]:
-                    print(f"Step: {step}")
-                    print(f"Result: {result}\n")
+            if "past_steps" in final_state and final_state["past_steps"]:
+                # Only print the result of the last step to avoid redundancy
+                _, last_result = final_state["past_steps"][-1]
+                print(last_result)
+            elif "response" in final_state:
+                print(final_state["response"])
             else:
-                print("No steps executed.")
+                print("No result produced.")
                 
         except KeyboardInterrupt:
             print("\nGoodbye!")

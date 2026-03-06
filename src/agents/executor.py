@@ -51,12 +51,13 @@ def execute_node(state: AgentState):
     print("--- EXECUTOR ---")
     plan = state["plan"]
     
-    # Find next pending step
-    next_step = next((step for step in plan if step["status"] == "pending"), None)
+    # Find next pending step index
+    next_step_index = next((i for i, step in enumerate(plan) if step["status"] == "pending"), None)
     
-    if not next_step:
+    if next_step_index is None:
         return {"response": "All steps completed."}
         
+    next_step = plan[next_step_index]
     print(f"Executing Step: {next_step['description']}")
     
     # Execute step
@@ -64,17 +65,23 @@ def execute_node(state: AgentState):
     # The default agent prompt usually expects 'input'. 
     # Let's map 'task' to the input key expected by the agent prompt we constructed.
     
+    task_input = next_step["description"]
+    if "past_steps" in state and state["past_steps"]:
+        past_results = "\n".join([f"Step: {s}\nResult: {r}" for s, r in state["past_steps"]])
+        task_input = f"Previous Context:\n{past_results}\n\nCurrent Task: {task_input}"
+    
     try:
-        result = agent_executor.invoke({"task": next_step["description"]})
+        result = agent_executor.invoke({"task": task_input})
         output = result["output"]
     except Exception as e:
         output = f"Error executing step: {str(e)}"
     
-    # Update plan status
-    next_step["status"] = "complete"
+    # Create a new plan list with updated status to ensure state update persists
+    new_plan = [s.copy() for s in plan]
+    new_plan[next_step_index]["status"] = "complete"
     
     # Store result
     return {
-        "plan": plan, # Updated plan
+        "plan": new_plan, # Updated plan
         "past_steps": [(next_step["description"], output)]
     }

@@ -1,5 +1,0 @@
-LangGraph is a library for building stateful, multi-actor applications with LLMs.
-It extends LangChain to allow for cyclic graphs, enabling agentic behaviors.
-Key concepts include State, Nodes, and Edges.
-MCP (Model Context Protocol) is a standard for connecting AI models to external tools and data.
-It simplifies the integration of new tools by providing a common interface.
